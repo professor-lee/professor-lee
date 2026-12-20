@@ -146,7 +146,7 @@ export function languages() {
 // 北京当前天气，不把当日最高气温标作当前值。
 export function weather() {
   return cached('currentWeather', 1800, async () => {
-    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.9042&longitude=116.4074&current=temperature_2m,weather_code&timezone=Asia%2FShanghai', { signal: AbortSignal.timeout(10000) })
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.9042&longitude=116.4074&current=temperature_2m,weather_code&timezone=Asia%2FShanghai', { signal: AbortSignal.timeout(20000) })
     if (!r.ok) throw new Error(`open-meteo ${r.status}`)
     const { current } = await r.json()
     const { temperature_2m: temperature, weather_code: code } = current

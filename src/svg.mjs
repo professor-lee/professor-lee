@@ -106,7 +106,9 @@ export const badges = {
   wordmark, stack, palette,
   packages: () => {
     const count = packages()
-    return svg('pacman packages', 122, 16, `<text y="12" font-size="12">${count ?? '--'} (pacman)</text>`)
+    // 标签与值同属一张图，窄屏换列时不会把 Pkgs 留在上一行。
+    return svg('pacman packages', 184, 18,
+      `<g class="muted"><text y="13" font-weight="bold">Pkgs</text><text x="65" y="13">${count ?? '--'} (pacman)</text></g>`)
   },
   age: now => field('OS Age', `${localParts(now).age} years`),
   time: now => {

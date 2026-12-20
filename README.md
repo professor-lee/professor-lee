@@ -2,12 +2,12 @@
 [![professorLee](https://readme.professorlee.work/readme/terminal-wordmark.svg)](https://professorlee.work/)
 
 > <samp>**System**</samp><br>
-> <samp>**OS**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Manjaro x86_64 &nbsp;&nbsp;&nbsp; **WM**&nbsp;&nbsp;&nbsp; niri (Wayland)</samp><br>
-> <samp>**Shell**&nbsp;&nbsp; fish (login)&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; **Term**&nbsp; kitty</samp><br>
-> <samp>**Editor**&nbsp; nvim / VS Code &nbsp;&nbsp;&nbsp; **Pkgs**&nbsp; <img align="center" src="https://readme.professorlee.work/readme/terminal-packages.svg" alt="pacman packages"></samp><br>
-> <samp>**Theme**&nbsp;&nbsp; Nord Light/Dark &nbsp;&nbsp; **Font**&nbsp; JetBrains Mono</samp>
+> <samp>**OS**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Manjaro x86_64&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **WM**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;niri&nbsp;(Wayland)</samp><br>
+> <samp>**Shell**&nbsp;&nbsp; fish (login)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Term**&nbsp;&nbsp;&nbsp;&nbsp;kitty</samp><br>
+> <samp>**Editor**&nbsp; nvim / VS Code&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img align="middle" src="https://readme.professorlee.work/readme/terminal-packages.svg" alt="Pkgs (pacman)"></samp><br>
+> <samp>**Theme**&nbsp;&nbsp; Nord Light/Dark&nbsp;&nbsp;&nbsp;&nbsp; **Font**&nbsp;&nbsp;&nbsp;&nbsp;JetBrains&nbsp;Mono</samp>
 
-> <samp>**About / DateTime** &nbsp; Beijing, CN (UTC+8)</samp><br>
+> <samp>**About / DateTime** &nbsp; Beijing,&nbsp;CN&nbsp;(UTC+8)</samp><br>
 > ![OS age](https://readme.professorlee.work/readme/terminal-age.svg) ![Beijing weather](https://readme.professorlee.work/readme/terminal-weather.svg)<br>
 > ![Beijing local time](https://readme.professorlee.work/readme/terminal-time.svg) ![Public repositories](https://readme.professorlee.work/readme/terminal-repos.svg)<br>
 > ![Contributions over the past year](https://readme.professorlee.work/readme/terminal-contributions.svg) ![Repository stars](https://readme.professorlee.work/readme/terminal-stars.svg)<br>

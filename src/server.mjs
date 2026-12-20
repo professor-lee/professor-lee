@@ -7,7 +7,7 @@ import { badges } from './svg.mjs'
 const args = process.argv.slice(2)
 const flag = (name, fallback) => {
   const i = args.indexOf(name)
-  return i < 0 ? fallback : args[i + 1]
+  return i < 0 ? fallback : args[i + 1] ?? fallback
 }
 
 if (args.includes('--once')) {
