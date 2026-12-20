@@ -34,4 +34,4 @@
 <samp>├─ [stone.professorlee.work](https://stone.professorlee.work/)</samp><br>
 <samp>└─ [github.com/professor-lee](https://github.com/professor-lee)</samp>
 
-<samp>[professorLee@github ~]$ <img align="middle" src="https://readme.professorlee.work/readme/terminal-cursor.svg" width="8" height="15" alt="█"></samp>
+<samp>[professorLee@github ~]$ <img align="texttop" src="https://readme.professorlee.work/readme/terminal-cursor.svg" width="8" height="15" alt="█"></samp>
