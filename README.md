@@ -20,10 +20,10 @@
 ![Daily contributions over the past year](https://readme.professorlee.work/readme/terminal-heatmap.svg)
 
 <samp>── **commit time** &nbsp; count</samp><br>
-![Recent commits by time of day](https://readme.professorlee.work/readme/terminal-commit-time.svg)
+![Recent commits by time of day](https://readme.professorlee.work/readme/terminal-commit-time.svg?v=04bb3ad)
 
 <samp>── **languages** &nbsp; share</samp><br>
-![Language share by bytes](https://readme.professorlee.work/readme/terminal-languages.svg)
+![Language share by bytes](https://readme.professorlee.work/readme/terminal-languages.svg?v=04bb3ad)
 
 <samp>── **links**</samp><br>
 <samp>├─ [professorlee.work](https://professorlee.work/)</samp><br>
@@ -34,4 +34,4 @@
 <samp>├─ [stone.professorlee.work](https://stone.professorlee.work/)</samp><br>
 <samp>└─ [github.com/professor-lee](https://github.com/professor-lee)</samp>
 
-<samp>[professorLee@github ~]$ <img align="texttop" src="https://readme.professorlee.work/readme/terminal-cursor.svg" width="8" height="15" alt="█"></samp>
+<samp>[professorLee@github ~]$ <img align="texttop" src="https://readme.professorlee.work/readme/terminal-cursor.svg" alt="█"></samp>
