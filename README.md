@@ -30,8 +30,8 @@
 <samp>├─ [photo.professorlee.work](https://photo.professorlee.work/)</samp><br>
 <samp>├─ [404.professorlee.work](https://404.professorlee.work/)</samp><br>
 <samp>├─ [status.professorlee.work](https://status.professorlee.work/)</samp><br>
-<samp>├─ [nova-orbit.xyz](https://nova-orbit.xyz/)</samp><br>
+<samp>├─ [suxue.pro](https://suxue.pro/)</samp><br>
 <samp>├─ [stone.professorlee.work](https://stone.professorlee.work/)</samp><br>
 <samp>└─ [github.com/professor-lee](https://github.com/professor-lee)</samp>
 
-<samp>[professorLee@github ~]$ █</samp>
+<samp>[professorLee@github ~]$ <img align="middle" src="https://readme.professorlee.work/readme/terminal-cursor.svg" width="8" height="15" alt="█"></samp>

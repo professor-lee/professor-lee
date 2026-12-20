@@ -1,4 +1,4 @@
-// README 中的独立透明徽章。静态图形与数据快照均不使用动画或外部字体。
+// README 中的独立透明徽章。仅末尾光标闪烁，图形与数据快照保持静止。
 import { readFileSync } from 'node:fs'
 import { BUCKETS, commitBuckets, contributions, languages, localParts, packages, weather } from './facts.mjs'
 
@@ -104,6 +104,11 @@ function languageChart(stats) {
 // 每个属性只取自己需要的数据。时钟、天气、静态素材不等待 GitHub。
 export const badges = {
   wordmark, stack, palette,
+  // <img> 内部不能继承外层文字颜色，匹配 GitHub 默认的浅色和深色正文。
+  cursor: () => svg('Cursor', 8, 15, '<rect width="8" height="15"/>', `
+    rect{fill:#1f2328;animation:blink .8s step-end infinite}
+    @media(prefers-color-scheme:dark){rect{fill:#f0f6fc}}
+    @keyframes blink{50%{opacity:0}}`),
   packages: () => {
     const count = packages()
     // 标签与值同属一张图，窄屏换列时不会把 Pkgs 留在上一行。
