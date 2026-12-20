@@ -79,26 +79,32 @@ function heatmap(calendar) {
   return svg(`${calendar.total} contributions in ${days.length} days`, width, 68, `<g class="accent">${cells}</g>`)
 }
 
-function chart(title, rows) {
-  const max = Math.max(...rows.map(row => row.value))
+// 沿用 fastfetch 终态的字符网格：连续实心段和浅色点阵共占 16 格。
+function chart(title, rows, scale, valueWidth) {
+  const cells = 16
   const bars = rows.map(({ label, value, display }, i) => {
-    const width = max ? 300 * value / max : 0
-    const fit = label.length > 14 ? ' textLength="112" lengthAdjust="spacingAndGlyphs"' : ''
-    return `<g transform="translate(0 ${i * 22})"><text y="15"${fit}>${escape(label)}</text>` +
-      `<rect class="muted" x="126" y="4" width="300" height="13" opacity=".15"/>` +
-      `<rect class="accent" x="126" y="4" width="${width.toFixed(2)}" height="13"/>` +
-      `<text class="muted" x="514" y="15" text-anchor="end">${display}</text></g>`
+    const filled = scale > 0 ? Math.min(cells, Math.round(cells * value / scale)) : 0
+    // 与 48 列字标共用 18px 字号，过长的语言名只压缩标签列。
+    const fit = label.length > 13 ? ' textLength="140.4" lengthAdjust="spacingAndGlyphs"' : ''
+    return `<text y="${17 + i * 22}" font-size="18" xml:space="preserve">  <tspan class="muted"${fit}>${escape(label.padEnd(13))}</tspan>` +
+      `<tspan font-size=".82em"><tspan class="accent">${'█'.repeat(filled)}</tspan><tspan class="empty">${'░'.repeat(cells - filled)}</tspan></tspan>` +
+      ` ${String(display).padStart(valueWidth)}</text>`
   }).join('')
-  const pattern = '<defs><pattern id="ticks" width="12" height="13" patternUnits="userSpaceOnUse" x="126"><rect width="10" height="13" fill="white"/></pattern><mask id="slots"><rect x="126" width="300" height="22" fill="url(#ticks)"/></mask></defs>'
-  return svg(title, 518, rows.length * 22, pattern + bars, 'g>rect{mask:url(#slots)}')
+  return svg(title, 518, rows.length * 22, bars, `${embedded}
+    .empty{fill:#4C566A;fill-opacity:.32}
+    @media(prefers-color-scheme:dark){.empty{fill:#434C5E}}`)
 }
 
 function languageChart(stats) {
   if (!stats) return field('Languages', null)
   const top = stats.langs.slice(0, 4)
+  // 语言按字节降序；满格从 40% 起，每 5 个百分点进一档，other 共用该刻度。
+  const scale = Math.max(40, Math.ceil((top[0]?.pct ?? 0) / 5) * 5)
   const other = stats.langs.slice(4).reduce((sum, item) => sum + item.pct, 0)
   if (other > 0) top.push({ name: 'other', pct: other })
-  return chart('Language share by bytes', top.map(({ name, pct }) => ({ label: name, value: pct, display: `${pct.toFixed(1)}%` })))
+  return chart('Language share by bytes', top.map(({ name, pct }) => ({
+    label: name, value: pct, display: `${pct.toFixed(1)}%`,
+  })), scale, 6)
 }
 
 // 每个属性只取自己需要的数据。时钟、天气、静态素材不等待 GitHub。
@@ -133,7 +139,7 @@ export const badges = {
     if (!stats) return field('Commits', null)
     return chart(`Commit time, last ${stats.total} commits`, BUCKETS.map(({ en, key }) => ({
       label: en, value: stats.counts[key], display: stats.counts[key],
-    })))
+    })), Math.max(...Object.values(stats.counts)), 3)
   },
   languages: async () => languageChart(await languages()),
 }
